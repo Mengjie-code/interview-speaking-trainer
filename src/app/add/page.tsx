@@ -175,8 +175,8 @@ export default function AddQuestionPage() {
           </div>
           <div className="mt-3 text-xs text-slate-500">
             {audioList && audioList.length > 0
-              ? `Audio ready (${audioList.length} clips)`
-              : "Audio is out of date. Please generate again."}
+              ? `Audio ready (${audioList.length} clips), do not forget to save if not saved.`
+              : "Audio is out of date. Please generate again and save if not saved."}
           </div>
         </div>
 

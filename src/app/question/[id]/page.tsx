@@ -39,12 +39,19 @@ export default function QuestionDetailPage() {
     useEffect(() => {
         playModeRef.current = playMode;
     }, [playMode]);
-    
+
     useEffect(() => {
         if (item?.voice) {
           setVoice(item.voice);
         }
       }, [item?.voice]);
+
+
+      useEffect(() => {
+        return () => {
+          stopSpeaking();
+        };
+      }, []);
 
 
 
@@ -456,8 +463,8 @@ export default function QuestionDetailPage() {
                             </div>
                             <div className="mt-3 text-xs text-slate-500">
                                 {item.audioList && item.audioList.length > 0
-                                    ? `Audio ready (${item.audioList.length} clips)`
-                                    : "Audio is out of date. Please generate again."}
+                                    ? `Audio ready (${item.audioList.length} clips), do not forget to save if not saved.`
+                                    : "Audio is out of date. Please generate again and save if not saved."}
                             </div>
                         </div>
 
